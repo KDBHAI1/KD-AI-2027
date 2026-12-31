@@ -82,11 +82,6 @@ class CommandListener(private val ctx: Context, private val settings: Settings) 
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE, langs[i])
             .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, ctx.packageName)
             .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, settings.mode == "offline")
-        if (Build.VERSION.SDK_INT >= 33) {
-            intent.putStringArrayListExtra(
-                RecognizerIntent.EXTRA_ADDITIONAL_LANGUAGES, ArrayList(langs.filter { it != langs[i] })
-            )
-        }
         r.startListening(intent)
         val t = Runnable {
             if (active && rec === r) { dispose(r); attempt(i + 1, langs, onText, onFail) }
